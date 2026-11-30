@@ -1,49 +1,111 @@
-import './App.css'
-import ermSound from "./assets/MyErm.mp3"
-import { useRef } from "react";
+import "./App.css";
+// import ermSound from "./assets/MyErm.mp3";
+import { useEffect, useRef, useState } from "react";
+import Erm from "./assets/Erm.gif";
 
-
-import tmi from "tmi.js"
+import tmi from "tmi.js";
 function App() {
-  const client = new tmi.Client({
-    channels: ['anny']
-  });
-  const audio = useRef(null);
+  const [count, setCount] = useState(0);
+  // const audio = useRef(null);
 
-  const play = async () => {
-    const element = audio.current;
-    if (!element) return;
+  // const play = async () => {
+  //   const element = audio.current;
+  //   if (!element) return;
+  //
+  //   try {
+  //     element.currentTime = 0;
+  //     await element.play();
+  //     console.log("Audio playback started");
+  //   } catch (error) {
+  //     console.error("Audio playback failed:", error);
+  //   }
+  // };
 
-    try {
-      element.currentTime = 0;
-      await element.play();
-      console.log("Audio playback started");
-      setShown(false);
-    } catch (error) {
-      console.error("Audio playback failed:", error);
-    }
-  };
+  useEffect(() => {
+    let availible = true;
+    const client = new tmi.Client({
+      channels: ["anny"],
+      options: {
+        skipMembership: true,
+        messagesLogLevel: "error",
+      },
+      connection: {
+        reconnect: true,
+        reconnectInterval: 5000,
+        reconnectDecay: 2,
+        maxReconnectInterval: 60000,
+        maxReconnectAttempts: 5,
+      },
+    });
 
-  client.connect();
+    const handleMessage = (channel, tags, message, self) => {
+      if (self) {
+        return;
+      }
+      if (message.toLocaleLowerCase() == "erm") {
+        setCount((previousNum) => previousNum + 1);
+      }
+      // if (!tags["first-msg"]) {
+      //   return;
+      // }
+      // if (!message.toLocaleLowerCase().includes("erm")) {
+      //   return;
+      // }
+      // play();
+    };
+    client.on("message", handleMessage);
 
-  client.on('message', (channel, tags, message, self) => {
-    if (message.toLocaleLowerCase().includes("erm")) {
-    } if (!tags['first-msg']) {
-      return
-    }
-    if (!message.toLocaleLowerCase().includes("erm")) {
-      return
-    }
-    console.log("ERMER SPOTTED")
-    play()
-  });
+    const handleDisconnected = (reason) => {
+      console.log("TMI disconnected:", reason);
+    };
 
+    const handleReconnect = () => {
+      console.log("TMI reconnected");
+    };
+
+    const handlePong = (reason) => {
+      console.log("PONG", reason);
+    };
+
+    const handleConnected = (address, port) => {
+      console.log(`Connected TMI: ${address}:${port}`);
+    };
+
+    client.on("message", handleMessage);
+    client.on("disconnected", handleDisconnected);
+    client.on("reconnect", handleReconnect);
+    client.on("pong", handlePong);
+    client.on("connected", handleConnected);
+
+    client.connect().catch((error) => {
+      if (availible) {
+        console.error("TMI connection failed:", error);
+      }
+    });
+    return () => {
+      availible = false;
+
+      client.off("message", handleMessage);
+      client.off("disconnected", handleDisconnected);
+      client.off("reconnect", handleReconnect);
+      client.off("pong", handlePong);
+      client.off("connected", handleConnected);
+
+      client.disconnect().catch(() => {
+        // Socket may already be closed.
+      });
+    };
+  }, []);
   return (
     <>
-      <audio ref={audio} src={ermSound} preload="auto" />
-      <p style={{ opacity: 0, width: 128, height: 128 }} onClick={play} />
+      {/* <audio ref={audio} src={ermSound} preload="auto" /> */}
+      <p style={{ fontSize: 48 }}>
+        <img src={Erm} style={{ width: 64, height: 64 }} alt="Erm"></img>{" "}
+        {"Count: "}
+        {count}
+      </p>
     </>
   );
 }
 
-export default App
+export default App;
