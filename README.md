@@ -1,7 +1,7 @@
 # FirstTimeErmer tool
 
 ## Status:
-Complete. But I am not happy that the sound is not hot swappable.
+Being repurposed as an Erm counter, then fixed to have FirsttimeErmer if Anny wants that.
 
 ## How to use without OBS:
 Open the URL, then click the top left of the page.
