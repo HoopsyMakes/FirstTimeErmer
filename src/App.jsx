@@ -45,7 +45,7 @@ function App() {
       if (self) {
         return;
       }
-      if (message.toLocaleLowerCase() == "erm") {
+      if (message.toLocaleLowerCase().trim().includes("erm")) {
         setCount((previousNum) => previousNum + 1);
       }
       // if (!tags["first-msg"]) {
