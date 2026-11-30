@@ -23,6 +23,7 @@ function App() {
 
   useEffect(() => {
     let availible = true;
+    let connectStarted = false;
     const client = new tmi.Client({
       channels: ["hoopsymakes"],
       options: {
@@ -37,6 +38,8 @@ function App() {
         maxReconnectAttempts: 5,
       },
     });
+    const connect = client.connect.bind(client);
+    client.connect = () => (availible ? connect() : Promise.resolve());
 
     const handleMessage = (channel, tags, message, self) => {
       if (self) {
@@ -53,7 +56,6 @@ function App() {
       // }
       // play();
     };
-    client.on("message", handleMessage);
 
     const handleDisconnected = (reason) => {
       console.log("TMI disconnected:", reason);
@@ -78,10 +80,14 @@ function App() {
     client.on("pong", handlePong);
     client.on("connected", handleConnected);
 
-    client.connect().catch((error) => {
-      if (availible) {
-        console.error("TMI connection failed:", error);
-      }
+    queueMicrotask(() => {
+      if (!availible) return;
+      connectStarted = true;
+      client.connect().catch((error) => {
+        if (availible) {
+          console.error("TMI connection failed:", error);
+        }
+      });
     });
     return () => {
       availible = false;
@@ -93,10 +99,11 @@ function App() {
       client.off("pong", handlePong);
       client.off("connected", handleConnected);
 
-      // The thing that should close the connection every time useEffect triggers a reload
-      client.disconnect().catch((error) => {
-        console.error("Disconnect error: " + error);
-      });
+      if (connectStarted) {
+        client.disconnect().catch((error) => {
+          console.error("Disconnect error: " + error);
+        });
+      }
     };
   }, []);
   return (
