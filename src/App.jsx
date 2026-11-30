@@ -53,7 +53,6 @@ function App() {
       // }
       // play();
     };
-    client.on("message", handleMessage);
 
     const handleDisconnected = (reason) => {
       console.log("TMI disconnected:", reason);
