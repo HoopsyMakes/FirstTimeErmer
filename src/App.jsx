@@ -24,15 +24,15 @@ function App() {
   useEffect(() => {
     let availible = true;
     const client = new tmi.Client({
-      channels: ["anny"],
+      channels: ["hoopsymakes"],
       options: {
         skipMembership: true,
-        messagesLogLevel: "error",
+        messagesLogLevel: "error", // logs into chat, I haven't found the way to do this without level of error
       },
       connection: {
-        reconnect: true,
-        reconnectInterval: 5000,
-        reconnectDecay: 2,
+        reconnect: false,
+        reconnectInterval: 5000, // Milliseconds
+        reconnectDecay: 2, // Multiplier for reconnect interval, applies every reconnect.
         maxReconnectInterval: 60000,
         maxReconnectAttempts: 5,
       },
@@ -72,6 +72,7 @@ function App() {
     };
 
     client.on("message", handleMessage);
+    // Debug
     client.on("disconnected", handleDisconnected);
     client.on("reconnect", handleReconnect);
     client.on("pong", handlePong);
@@ -86,13 +87,15 @@ function App() {
       availible = false;
 
       client.off("message", handleMessage);
+      // Debug
       client.off("disconnected", handleDisconnected);
       client.off("reconnect", handleReconnect);
       client.off("pong", handlePong);
       client.off("connected", handleConnected);
 
-      client.disconnect().catch(() => {
-        // Socket may already be closed.
+      // The thing that should close the connection every time useEffect triggers a reload
+      client.disconnect().catch((error) => {
+        console.error("Disconnect error: " + error);
       });
     };
   }, []);
