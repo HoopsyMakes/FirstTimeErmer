@@ -23,6 +23,7 @@ function App() {
 
   useEffect(() => {
     let availible = true;
+    let connectStarted = false;
     const client = new tmi.Client({
       channels: ["anny"],
       options: {
@@ -37,6 +38,8 @@ function App() {
         maxReconnectAttempts: 5,
       },
     });
+    const connect = client.connect.bind(client);
+    client.connect = () => (availible ? connect() : Promise.resolve());
 
     const handleMessage = (channel, tags, message, self) => {
       if (self) {
@@ -76,10 +79,14 @@ function App() {
     client.on("pong", handlePong);
     client.on("connected", handleConnected);
 
-    client.connect().catch((error) => {
-      if (availible) {
-        console.error("TMI connection failed:", error);
-      }
+    queueMicrotask(() => {
+      if (!availible) return;
+      connectStarted = true;
+      client.connect().catch((error) => {
+        if (availible) {
+          console.error("TMI connection failed:", error);
+        }
+      });
     });
     return () => {
       availible = false;
@@ -90,9 +97,11 @@ function App() {
       client.off("pong", handlePong);
       client.off("connected", handleConnected);
 
-      client.disconnect().catch(() => {
-        // Socket may already be closed.
-      });
+      if (connectStarted) {
+        client.disconnect().catch(() => {
+          // Socket may already be closed.
+        });
+      }
     };
   }, []);
   return (
