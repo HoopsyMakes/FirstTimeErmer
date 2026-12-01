@@ -22,7 +22,6 @@ body { background-color: rgba(0, 0, 0, 0); margin: 0px auto; overflow: hidden; }
 p{
 text-shadow: 0 0 12px #ff0000, 0 0 20px #0000ff; 
 color:#FFCCFF;  
-font-family: "Nunito", sans-serif;
 font-weight:750;
 text-align: center;
 }
