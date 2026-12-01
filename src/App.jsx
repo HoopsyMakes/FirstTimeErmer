@@ -1,6 +1,7 @@
 import "./App.css";
 import { useEffect, useState } from "react";
 import Erm from "./assets/Erm.gif";
+import CErm from "./assets/CErm.gif";
 import { useTimer } from "react-timer-hook";
 import tmi from "tmi.js";
 function App() {
@@ -102,7 +103,7 @@ function App() {
   return (
     /* <audio ref={audio} src={ermSound} preload="auto" /> */
     <p className={fade}>
-      <img src={Erm} alt="Erm"></img> {count}
+      <img src={CErm} alt="Erm"></img> {count}
     </p>
   );
 }
