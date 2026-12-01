@@ -36,6 +36,7 @@ Reference image:
 2. Hoopsy - The Coding
 3. #Femboys in Discord - For emotional support and a reminder to refresh my API key.
 4. Puntherline - Fixed double connection issue.
+5. Adesi - Help with understanding a security issue.
 
 #### To Anny
 Thanks for giving me an idea to code! This should be as reliable as github pages is.
