@@ -1,31 +1,27 @@
 import "./App.css";
-// import ermSound from "./assets/MyErm.mp3";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import Erm from "./assets/Erm.gif";
-
+import { useTimer } from "react-timer-hook";
 import tmi from "tmi.js";
 function App() {
   const [count, setCount] = useState(0);
-  // const audio = useRef(null);
-
-  // const play = async () => {
-  //   const element = audio.current;
-  //   if (!element) return;
-  //
-  //   try {
-  //     element.currentTime = 0;
-  //     await element.play();
-  //     console.log("Audio playback started");
-  //   } catch (error) {
-  //     console.error("Audio playback failed:", error);
-  //   }
-  // };
+  const [fade, setFade] = useState("fadeIn");
+  let time = new Date();
+  time.setSeconds(time.getSeconds() + 10);
+  const { restart } = useTimer({
+    expiryTimestamp: time,
+    autoStart: true,
+    onExpire: () => {
+      console.warn("onExpire called");
+      setFade("fadeOut");
+    },
+  });
 
   useEffect(() => {
     let availible = true;
     let connectStarted = false;
     const client = new tmi.Client({
-      channels: ["hoopsymakes"],
+      channels: ["anny"],
       options: {
         skipMembership: true,
         messagesLogLevel: "error", // logs into chat, I haven't found the way to do this without level of error
@@ -41,20 +37,17 @@ function App() {
     const connect = client.connect.bind(client);
     client.connect = () => (availible ? connect() : Promise.resolve());
 
-    const handleMessage = (channel, tags, message, self) => {
+    const handleMessage = (_channel, _tags, message, self) => {
       if (self) {
         return;
       }
-      if (message.toLocaleLowerCase().trim().includes("erm")) {
+      if (message.includes("Erm")) {
         setCount((previousNum) => previousNum + 1);
+        setFade("fadeIn");
+        time = new Date(); // possible bottleneck
+        time.setSeconds(time.getSeconds() + 10);
+        restart(time);
       }
-      // if (!tags["first-msg"]) {
-      //   return;
-      // }
-      // if (!message.toLocaleLowerCase().includes("erm")) {
-      //   return;
-      // }
-      // play();
     };
 
     const handleDisconnected = (reason) => {
@@ -107,14 +100,10 @@ function App() {
     };
   }, []);
   return (
-    <>
-      {/* <audio ref={audio} src={ermSound} preload="auto" /> */}
-      <p style={{ fontSize: 48 }}>
-        <img src={Erm} style={{ width: 64, height: 64 }} alt="Erm"></img>{" "}
-        {"Count: "}
-        {count}
-      </p>
-    </>
+    /* <audio ref={audio} src={ermSound} preload="auto" /> */
+    <p className={fade}>
+      <img src={Erm} alt="Erm"></img> {count}
+    </p>
   );
 }
 
