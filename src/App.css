@@ -15,6 +15,9 @@ p {
   left: 0px;
   font-size: 104px;
   font-family: "Nunito", sans-serif;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25em;
 }
 
 .fadeOut {
