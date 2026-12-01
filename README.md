@@ -1,7 +1,8 @@
 # FirstTimeErmer tool
 
 ## Status:
-Being repurposed as an Erm counter, then fixed to have FirsttimeErmer if Anny wants that.
+Repurposed as an Erm counter. Might be modified to have FirsttimeErmer at the same time, if Anny wants that.
+
 ErmCounter - Done apart from one security thing that needs to be understood.
 
 ## How to use with OBS:
