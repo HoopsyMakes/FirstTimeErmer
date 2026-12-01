@@ -2,12 +2,34 @@
 
 ## Status:
 Being repurposed as an Erm counter, then fixed to have FirsttimeErmer if Anny wants that.
-
-## How to use without OBS:
-Open the URL, then click the top left of the page.
+ErmCounter - Done apart from one security thing that needs to be understood.
 
 ## How to use with OBS:
-Add the page URL as a browser source, test it with the OBS interact feature if you want.
+Add the page URL as a browser source.
+
+URL: https://hoopsymakes.github.io/FirstTimeErmer/
+
+Width: 1400
+
+Height: 144
+
+Permissions: No access to OBS (Better safe than sorry).
+
+Add the following CSS to Custom CSS. 
+```css
+body { background-color: rgba(0, 0, 0, 0); margin: 0px auto; overflow: hidden; }
+p{
+text-shadow: 0 0 12px #ff0000, 0 0 20px #0000ff; 
+color:#FFCCFF;  
+font-family: "Nunito", sans-serif;
+font-weight:750;
+text-align: center;
+}
+```
+
+Reference image:
+<img width="794" height="1193" alt="image" src="https://github.com/user-attachments/assets/ff6ac4b2-7af3-4c34-ad8a-9ce80be60490" />
+
 
 ### Credits
 1. [Anny](https://www.twitch.tv/anny) - The Idea
@@ -16,9 +38,13 @@ Add the page URL as a browser source, test it with the OBS interact feature if y
 4. Puntherline - Fixed double connection issue.
 
 #### To Anny
-Thanks for giving me an idea to code! I don't mind if you don't use this, even though it should be 100% reliable. (At least as reliable as github pages is).
-If you want to actually use it, DM me (hoopsy) an mp3, you don't have to trust me any more than that if you don't want to. 
+Thanks for giving me an idea to code! This should be as reliable as github pages is.
+If you want me to make the FirsttimeErmer thing onto this too, DM or @ me (hoopsy).
 
-If you want to do the nerm way of being able to swap the mp3 manually, get a github account and send me its username, then I have to tell you how you edit it. That would take like idk 15 min in vc, 30 mins in text.
 
-Sorgy it's not hot swappable. I'd make an entire OBS source to do this but that costs too much time for me without getting paid xdx.
+### FirstTimeErmer stuff (It's not in the current code, but the code needed for it is backed up to a text file in this repo.)
+Changing the mp3 is a very nerm thing. Me teaching you how to do it takes about 15-30 minutes. Afterwards, it takes ~3-5 minutes to change the mp3 unless github is down. 
+
+I can run you through it when the thing is done though.
+
+Sorgy it's not hot swappable. I'd make an entire OBS source or maybe learn stream elements to do this, but that's a LOT of work.
