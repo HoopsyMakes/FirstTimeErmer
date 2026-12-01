@@ -3,6 +3,12 @@
   src: url("../node_modules/@fontsource-variable/nunito/files/nunito-latin-wght-normal.woff2")
     format("woff2-variations");
 }
+
+body {
+  margin: 0;
+  --erm: 0.25em;
+}
+
 img{
   /* margin-top: -10px; */
   width:128px;
@@ -10,14 +16,12 @@ img{
 }
 
 p {
-  position: absolute;
-  top: -106px;
-  left: 0px;
   font-size: 104px;
   font-family: "Nunito", sans-serif;
   display: inline-flex;
   align-items: center;
-  gap: 0.25em;
+  gap: var(--erm);
+  margin: 0;
 }
 
 .fadeOut {
