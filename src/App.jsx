@@ -112,14 +112,12 @@ function App() {
     <>
       <Audio audio={audio} />
       <p className={fade}>
-        <img
-          src={CErm}
-          alt="Erm"
-          onClick={() => {
-            setCount(0);
-            localStorage.ermcount = 0;
-          }}
-        ></img>{" "}
+        <div>
+          <label for="file-input">
+            <img src={CErm}/>
+          </label>
+          <input id="file-input" type="file" />
+        </div>
         {count}
       </p>
     </>
