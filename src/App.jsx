@@ -6,6 +6,7 @@ import { useTimer } from "react-timer-hook";
 import tmi from "tmi.js";
 function App() {
   const [count, setCount] = useState(0);
+
   const [fade, setFade] = useState("fadeIn");
   let time = new Date();
   time.setSeconds(time.getSeconds() + 10);
@@ -44,6 +45,7 @@ function App() {
       }
       if (message.includes("Erm")) {
         setCount((previousNum) => previousNum + 1);
+        localStorage.ermcount++;
         setFade("fadeIn");
         time = new Date(); // possible bottleneck
         time.setSeconds(time.getSeconds() + 10);
@@ -77,6 +79,11 @@ function App() {
     queueMicrotask(() => {
       if (!availible) return;
       connectStarted = true;
+      if (localStorage.ermcount) {
+        setCount(Number(localStorage.ermcount));
+      } else {
+        localStorage.ermcount = 0;
+      }
       client.connect().catch((error) => {
         if (availible) {
           console.error("TMI connection failed:", error);
@@ -103,7 +110,15 @@ function App() {
   return (
     /* <audio ref={audio} src={ermSound} preload="auto" /> */
     <p className={fade}>
-      <img src={CErm} alt="Erm"></img> {count}
+      <img
+        src={CErm}
+        alt="Erm"
+        onClick={() => {
+          setCount(0);
+          localStorage.ermcount = 0;
+        }}
+      ></img>{" "}
+      {count}
     </p>
   );
 }
