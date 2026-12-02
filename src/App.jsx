@@ -1,12 +1,13 @@
 import "./App.css";
-import { useEffect, useState } from "react";
-import Erm from "./assets/Erm.gif";
+import { useEffect, useState, useRef } from "react";
+// import Erm from "./assets/Erm.gif";
 import CErm from "./assets/CErm.gif";
 import { useTimer } from "react-timer-hook";
 import tmi from "tmi.js";
+import { Audio, play } from "./FirstTimeErmer";
 function App() {
+  const audio = useRef(null);
   const [count, setCount] = useState(0);
-
   const [fade, setFade] = useState("fadeIn");
   let time = new Date();
   time.setSeconds(time.getSeconds() + 10);
@@ -108,18 +109,20 @@ function App() {
     };
   }, []);
   return (
-    /* <audio ref={audio} src={ermSound} preload="auto" /> */
-    <p className={fade}>
-      <img
-        src={CErm}
-        alt="Erm"
-        onClick={() => {
-          setCount(0);
-          localStorage.ermcount = 0;
-        }}
-      ></img>{" "}
-      {count}
-    </p>
+    <>
+      <Audio audio={audio} />
+      <p className={fade}>
+        <img
+          src={CErm}
+          alt="Erm"
+          onClick={() => {
+            setCount(0);
+            localStorage.ermcount = 0;
+          }}
+        ></img>{" "}
+        {count}
+      </p>
+    </>
   );
 }
 
