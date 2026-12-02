@@ -13,6 +13,11 @@ img{
   /* margin-top: -10px; */
   width:128px;
   height: auto;
+  display: flex;
+}
+
+input[type="file"] {
+  display: none;
 }
 
 p {
