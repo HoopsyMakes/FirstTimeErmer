@@ -38,4 +38,8 @@ p {
     transition: all 250ms linear  
 }
 
-
+:root:hover {
+  .fadeOut {
+    opacity: 1;
+  }
+}
