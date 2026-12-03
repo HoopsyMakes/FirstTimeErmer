@@ -1,7 +1,7 @@
 import "./App.css";
 import { useEffect, useState, useRef } from "react";
 // import Erm from "./assets/Erm.gif";
-import CErm from "./assets/CErm.gif";
+import CErm from "./assets/CErm.avif";
 import { useTimer } from "react-timer-hook";
 import tmi from "tmi.js";
 import { Audio, play } from "./FirstTimeErmer";
