@@ -4,15 +4,16 @@ import { useEffect, useState, useRef } from "react";
 import CErm from "./assets/CErm.avif";
 import { useTimer } from "react-timer-hook";
 import tmi from "tmi.js";
-import { Audio, play } from "./FirstTimeErmer";
+import { Audio } from "./FirstTimeErmer";
+
 function App() {
   const audio = useRef(null);
   const [count, setCount] = useState(0);
   const [fade, setFade] = useState("fadeIn");
-  let time = new Date();
-  time.setSeconds(time.getSeconds() + 10);
+
+  const [expiryTimestamp] = useState(() => new Date(Date.now() + 10_000));
   const { restart } = useTimer({
-    expiryTimestamp: time,
+    expiryTimestamp,
     autoStart: true,
     onExpire: () => {
       console.warn("onExpire called");
@@ -48,9 +49,7 @@ function App() {
         setCount((previousNum) => previousNum + 1);
         localStorage.ermcount++;
         setFade("fadeIn");
-        time = new Date(); // possible bottleneck
-        time.setSeconds(time.getSeconds() + 10);
-        restart(time);
+        restart(new Date(Date.now() + 10_000));
       }
     };
 
@@ -114,7 +113,7 @@ function App() {
         });
       }
     };
-  }, []);
+  }, [restart]);
   return (
     <>
       <Audio audio={audio} />
