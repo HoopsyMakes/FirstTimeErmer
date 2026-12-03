@@ -119,15 +119,7 @@ function App() {
     <>
       <Audio audio={audio} />
       <p className={fade}>
-        <img
-          src={CErm}
-          alt="Erm"
-          onClick={() => {
-            setCount(0);
-            localStorage.ermcount = 0;
-          }}
-        ></img>{" "}
-        {count}
+        <img src={CErm} alt="Erm"></img> {count}
       </p>
     </>
   );
