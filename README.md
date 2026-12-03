@@ -31,7 +31,7 @@ Reference image:
 <img width="794" height="1193" alt="image" src="https://github.com/user-attachments/assets/ff6ac4b2-7af3-4c34-ad8a-9ce80be60490" />
 
 ## Quirks
-- Pressing refresh button resets counter. (Same with restarting OBS) - Being worked on
+- Starting stream resets counter (It resets when you are live, not when you are starting to go live).
 - 10 seconds of no Erm hides the widget.
 - 1 Erm is needed to show the widget for said 10 seconds.
 - Chat bot Erm counts (such as combo) for the counter. (Fix is possible but takes a few hours)
