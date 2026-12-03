@@ -70,6 +70,13 @@ function App() {
       console.log(`Connected TMI: ${address}:${port}`);
     };
 
+    const handleReset = () => {
+      localStorage.ermcount = 0;
+      setCount(0);
+    };
+
+    window.addEventListener("obsStreamingStarted", handleReset);
+
     client.on("message", handleMessage);
     // Debug
     client.on("disconnected", handleDisconnected);
