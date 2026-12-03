@@ -3,7 +3,7 @@
 ## Status:
 FirsttimeErmer - Waiting for approval by anny.
 
-ErmCounter - Done, Changes that could be had: Different way to reset counter, smaller file format than gif.
+ErmCounter - Done, Changes that could be had: Different way to reset counter.
 
 ## How to use with OBS:
 Add the page URL as a browser source.
