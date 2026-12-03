@@ -31,7 +31,7 @@ Reference image:
 <img width="794" height="1193" alt="image" src="https://github.com/user-attachments/assets/ff6ac4b2-7af3-4c34-ad8a-9ce80be60490" />
 
 ## Quirks
-- Pressing refresh button resets counter. (Same with restarting OBS)
+- Pressing refresh button resets counter. (Same with restarting OBS) - Being worked on
 - 10 seconds of no Erm hides the widget.
 - 1 Erm is needed to show the widget for said 10 seconds.
 - Chat bot Erm counts (such as combo) for the counter. (Fix is possible but takes a few hours)
@@ -47,16 +47,18 @@ The way you get a task to complete in this project is by engaging in the #Femboy
 You have an idea of improvement or implementation of an **issue** discussed. Keep things that are done untouched, unless it **has** to be touched.
 
 ## Anny's current task
-Decide whether or not the project should do the FirsttimeErmer sound effect. (It's like 20 minutes of coding from being done)
+- Decide whether or not the project should do the FirsttimeErmer sound effect. (It's like 20 minutes of coding from being done)
 
 Currently there is being discussed, how to reset the Erm counter in an unobstructing way. 
 
-Pick your favorite from these, or give another idea:
+- Pick your favorite from these, or give another idea:
 1. Resets when stream starts
 2. Resets when the number is clicked in the interact view of a browser source. (or the Erm image too, if you don't want the sound effect in this project)
 3. Keep it the same, which resets every time you close OBS, change the properties or colors of the browser source, or press the refresh button in OBS.
 
-Lastly, how we should go about making this a StreamElement. It looks like it is possible to do.
+- Lastly, how we should go about making this a StreamElement. It looks like it is possible to do.
+
+Contact me via @ or DM for anything about these. I won't bite c:
 
 
 ### Credits
@@ -65,10 +67,11 @@ Lastly, how we should go about making this a StreamElement. It looks like it is 
 3. #Femboys in Discord - For emotional support and a reminder to refresh my API key.
 4. Puntherline - Fixed double connection issue.
 5. Adesi - Help with understanding a security issue.
+6. otus - CSS genius, got the file picker to be inside the Erm gif.
 
 #### To Anny
 Thanks for giving me an idea to code! This should be as reliable as github pages is.
-If you want me to make the FirsttimeErmer thing onto this too, DM or @ me (hoopsy).
+If you have any thoughts on this, DM or @ me (hoopsy).
 
 
 ### FirstTimeErmer stuff 
