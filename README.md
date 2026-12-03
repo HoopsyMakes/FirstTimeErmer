@@ -1,7 +1,7 @@
 # FirstTimeErmer tool
 
 ## Status:
-Repurposed as an Erm counter. Might be modified to have FirsttimeErmer at the same time, if Anny wants that.
+FirsttimeErmer - Waiting for approval by anny.
 
 ErmCounter - Done, Changes that could be had: Different way to reset counter, smaller file format than gif.
 
