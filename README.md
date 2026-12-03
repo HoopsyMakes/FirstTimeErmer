@@ -3,7 +3,7 @@
 ## Status:
 FirsttimeErmer - Waiting for approval by anny.
 
-ErmCounter - Done, Changes that could be had: Different way to reset counter.
+ErmCounter - Done.
 
 ## How to use with OBS:
 Add the page URL as a browser source.
@@ -52,9 +52,9 @@ You have an idea of improvement or implementation of an **issue** discussed. Kee
 Currently there is being discussed, how to reset the Erm counter in an unobstructing way. 
 
 - Pick your favorite from these, or give another idea:
-1. Resets when stream starts
+1. Resets when stream starts (current)
 2. Resets when the number is clicked in the interact view of a browser source. (or the Erm image too, if you don't want the sound effect in this project)
-3. Keep it the same, which resets every time you close OBS, change the properties or colors of the browser source, or press the refresh button in OBS.
+3. go back to the old way, which resets every time you close OBS, change the properties or colors of the browser source, or press the refresh button in OBS.
 
 - Lastly, how we should go about making this a StreamElement. It looks like it is possible to do.
 
