@@ -38,6 +38,7 @@ Reference image:
 
 ## Contributing
 ### Requirement to participate:
+Note: Erm counter is about done. No more work needs to be done on it unless Anny wants something added to it. Please avoid refactors, especially when sonarscanner says there's nothing wrong.
 1. Be prepared to have your contribution be in vain, or removed in the future.
 2. If you're not familiar with coding projects, don't take big tasks. Sometimes ideas are enough.
 3. Zero AI generated code and everything suggested by AI should be researched **well** before applying the code in practice. 
